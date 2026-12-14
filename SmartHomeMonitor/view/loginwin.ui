@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>LoginWin</class>
+ <widget class="QWidget" name="LoginWin">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>460</width><height>360</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>登录 - 智能家居监控终端</string>
+  </property>
+  <layout class="QVBoxLayout" name="rootLayout">
+   <item>
+    <spacer name="topSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property></spacer>
+   </item>
+   <item>
+    <widget class="QFrame" name="loginPanel">
+     <property name="minimumSize"><size><width>360</width><height>0</height></size></property>
+     <property name="maximumSize"><size><width>380</width><height>16777215</height></size></property>
+     <layout class="QVBoxLayout" name="panelLayout">
+      <property name="leftMargin"><number>32</number></property>
+      <property name="topMargin"><number>30</number></property>
+      <property name="rightMargin"><number>32</number></property>
+      <property name="bottomMargin"><number>30</number></property>
+      <property name="spacing"><number>14</number></property>
+      <item>
+       <widget class="QLabel" name="titleLabel">
+        <property name="text"><string>智能家居监控终端</string></property>
+        <property name="alignment"><set>Qt::AlignCenter</set></property>
+        <property name="styleSheet"><string>font-size:20px; font-weight:bold; color:#ffffff;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="subtitleLabel">
+        <property name="text"><string>i.MX6ULL + Qt · 多路监控 · 报警联动</string></property>
+        <property name="alignment"><set>Qt::AlignCenter</set></property>
+        <property name="styleSheet"><string>color:#6b7690; font-size:12px;</string></property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="midSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>10</height></size></property></spacer>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="accountEdit">
+        <property name="placeholderText"><string>账号</string></property>
+        <property name="text"><string>admin</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="passwordEdit">
+        <property name="placeholderText"><string>密码</string></property>
+        <property name="echoMode"><enum>QLineEdit::Password</enum></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnLogin">
+        <property name="text"><string>登 录</string></property>
+        <property name="objectName"><string>primaryBtn</string></property>
+        <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="faceBtnRow">
+        <item>
+         <widget class="QPushButton" name="btnFaceLogin">
+          <property name="text"><string>人脸登录</string></property>
+          <property name="objectName"><string>ghostBtn</string></property>
+          <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btnFaceEnroll">
+          <property name="text"><string>人脸采集</string></property>
+          <property name="objectName"><string>ghostBtn</string></property>
+          <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btnRegister">
+          <property name="text"><string>注册账号</string></property>
+          <property name="objectName"><string>ghostBtn</string></property>
+          <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QLabel" name="hintLabel">
+        <property name="text"><string>默认 admin / 123456</string></property>
+        <property name="alignment"><set>Qt::AlignCenter</set></property>
+        <property name="styleSheet"><string>color:#6b7690; font-size:12px;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="errorLabel">
+        <property name="text"><string></string></property>
+        <property name="alignment"><set>Qt::AlignCenter</set></property>
+        <property name="styleSheet"><string>color:#e05252; font-size:12px;</string></property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <spacer name="bottomSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property></spacer>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

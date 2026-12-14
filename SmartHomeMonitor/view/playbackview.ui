@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>PlaybackView</class>
+ <widget class="QWidget" name="PlaybackView">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1080</width><height>740</height></rect>
+  </property>
+  <layout class="QVBoxLayout" name="rootLayout">
+   <property name="leftMargin"><number>24</number></property>
+   <property name="topMargin"><number>20</number></property>
+   <property name="rightMargin"><number>24</number></property>
+   <property name="bottomMargin"><number>20</number></property>
+   <property name="spacing"><number>16</number></property>
+   <item>
+    <layout class="QHBoxLayout" name="toolbarLayout">
+     <item>
+      <widget class="QLabel" name="toolbarLabel">
+       <property name="text"><string>录像回放</string></property>
+       <property name="styleSheet"><string>font-size:16px; font-weight:bold; color:#ffffff;</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="filterLabel"><property name="text"><string>通道</string></property></widget>
+     </item>
+     <item>
+      <widget class="QComboBox" name="channelCombo">
+       <item><property name="text"><string>全部</string></property></item>
+       <item><property name="text"><string>通道 1</string></property></item>
+       <item><property name="text"><string>通道 2</string></property></item>
+       <item><property name="text"><string>通道 3</string></property></item>
+       <item><property name="text"><string>通道 4</string></property></item>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnRefresh">
+       <property name="text"><string>刷新列表</string></property>
+       <property name="objectName"><string>ghostBtn</string></property>
+       <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnDelete">
+       <property name="text"><string>删除</string></property>
+       <property name="toolTip"><string>删除当前选中的这条录像</string></property>
+       <property name="objectName"><string>dangerBtn</string></property>
+       <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnDeleteRange">
+       <property name="text"><string>时段删</string></property>
+       <property name="toolTip"><string>按时间段批量删除录像记录</string></property>
+       <property name="objectName"><string>dangerBtn</string></property>
+       <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="tbSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="mainLayout">
+     <property name="spacing"><number>16</number></property>
+     <item>
+      <widget class="QTableWidget" name="recordTable">
+       <property name="minimumSize"><size><width>340</width><height>0</height></size></property>
+       <property name="maximumSize"><size><width>380</width><height>16777215</height></size></property>
+       <property name="columnCount"><number>4</number></property>
+       <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+       <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+       <property name="selectionMode"><enum>QAbstractItemView::SingleSelection</enum></property>
+       <column><property name="text"><string>通道</string></property></column>
+       <column><property name="text"><string>开始时间</string></property></column>
+       <column><property name="text"><string>大小</string></property></column>
+       <column><property name="text"><string>状态</string></property></column>
+      </widget>
+     </item>
+     <item>
+      <widget class="QWidget" name="playerArea" native="true">
+       <layout class="QVBoxLayout" name="playerLayout">
+        <property name="spacing"><number>10</number></property>
+        <item>
+         <widget class="QFrame" name="videoFrame">
+          <property name="objectName"><string>videoCell</string></property>
+          <layout class="QVBoxLayout" name="videoFrameLayout">
+           <item>
+            <widget class="QLabel" name="playLabel">
+             <property name="text"><string>请选择录像开始播放</string></property>
+             <property name="alignment"><set>Qt::AlignCenter</set></property>
+             <property name="scaledContents"><bool>true</bool></property>
+             <property name="objectName"><string>videoCellLabel</string></property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QSlider" name="progressSlider">
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          <property name="enabled"><bool>false</bool></property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QVBoxLayout" name="ctrlBox">
+          <item>
+           <layout class="QHBoxLayout" name="ctrlLayout">
+            <item>
+             <widget class="QPushButton" name="btnPlay">
+              <property name="text"><string>重新播放</string></property>
+              <property name="objectName"><string>primaryBtn</string></property>
+              <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnPause">
+              <property name="text"><string>暂停</string></property>
+              <property name="objectName"><string>ghostBtn</string></property>
+              <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnStop">
+              <property name="text"><string>停止</string></property>
+              <property name="objectName"><string>ghostBtn</string></property>
+              <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="ctrlSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>10</width><height>20</height></size></property></spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="speedLayout">
+            <item>
+             <widget class="QLabel" name="speedLabel"><property name="text"><string>倍速</string></property></widget>
+            </item>
+            <item>
+             <widget class="QComboBox" name="speedCombo">
+              <item><property name="text"><string>0.5x</string></property></item>
+              <item><property name="text"><string>1.0x</string></property></item>
+              <item><property name="text"><string>2.0x</string></property></item>
+             </widget>
+            </item>
+            <item>
+             <spacer name="speedSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>10</width><height>20</height></size></property></spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="timeLabel"><property name="text"><string>00:00 / 00:00</string></property><property name="styleSheet"><string>color:#6b7690;</string></property></widget>
+            </item>
+           </layout>
+          </item>
+         </layout>        </item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

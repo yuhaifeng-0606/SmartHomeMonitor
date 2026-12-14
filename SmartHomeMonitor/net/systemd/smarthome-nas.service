@@ -1,0 +1,31 @@
+[Unit]
+# ============================================================
+#  smarthome-nas.service —— 板子开机把 PC 共享目录挂到 /mnt/nas（DESIGN §3.6）
+#
+#  为什么用 oneshot + RemainAfterExit 而不是写进 /etc/fstab：
+#   ① fstab 只能写死 IP，PC 换 DHCP 地址就得改 fstab 重开；
+#      脚本会按 /run/smarthome/pc.ip（主程序写入的"最近连上来的 PC"）动态解析。
+#   ② fstab 里的网络挂载失败会把开机流程拖住（除非 nofail，但 nofail 之后不会重试）；
+#      脚本自己带 3 次重试 + ping 预检，失败就干净退出，让应用回退 U 盘/本机。
+#   ③ 挂载参数要跟板子内核能力对齐（soft/nolock/rsize），写在 unit 里比散布在 fstab 好维护。
+#
+#  开机顺序：network-online → 本服务（挂 NAS）→ smarthomemonitor（开始采集录像）
+#  手动重挂：systemctl restart smarthome-nas
+#  自检：   /usr/local/sbin/nas-mount.sh --test
+# ============================================================
+Description=Mount PC shared folder to /mnt/nas (storage tiering, DESIGN 3.6)
+Documentation=file:/root/SmartHomeMonitor/docs/DESIGN.md
+After=network-online.target
+Wants=network-online.target
+Before=smarthomemonitor.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# 3 次 mount 重试 + ping 预检，最坏约 25s，给到 45s 留余量
+TimeoutStartSec=45
+ExecStart=/usr/local/sbin/nas-mount.sh --quiet
+ExecStop=/usr/local/sbin/nas-mount.sh --umount
+
+[Install]
+WantedBy=multi-user.target

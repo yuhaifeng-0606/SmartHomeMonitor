@@ -1,0 +1,36 @@
+<!-- pages/settings/settings.wxml —— 连接配置 -->
+<view class="page">
+  <view class="glass-card form-card">
+    <view class="form-title">EMQX Cloud 连接参数</view>
+    <view class="form-tip">请到 EMQX Cloud 部署「概览」页查看，并在「访问控制 -> 认证」创建用户名密码</view>
+
+    <view class="field">
+      <view class="label">主机地址</view>
+      <input class="input" value="{{host}}" data-key="host" bindinput="onInput" placeholder="wx.emqxcloud.cn" />
+    </view>
+    <view class="field">
+      <view class="label">端口（WSS 默认 8084）</view>
+      <input class="input" type="number" value="{{port}}" data-key="port" bindinput="onInput" placeholder="8084" />
+    </view>
+    <view class="field">
+      <view class="label">用户名</view>
+      <input class="input" value="{{username}}" data-key="username" bindinput="onInput" placeholder="在 EMQX 认证里创建" />
+    </view>
+    <view class="field">
+      <view class="label">密码</view>
+      <input class="input" password value="{{password}}" data-key="password" bindinput="onInput" placeholder="在 EMQX 认证里创建" />
+    </view>
+    <view class="field">
+      <view class="label">设备 ID</view>
+      <input class="input" value="{{devId}}" data-key="devId" bindinput="onInput" placeholder="dev001" />
+    </view>
+
+    <view class="status-row">
+      <view class="dot {{status === 'online' ? 'dot-online' : 'dot-offline'}}"></view>
+      <text class="status-text">状态：{{status === 'online' ? '在线' : (status === 'connecting' ? '连接中' : '离线')}}</text>
+    </view>
+
+    <button class="btn-primary connect-btn" bindtap="saveAndConnect">保存并连接</button>
+    <button class="btn-disconnect" bindtap="disconnect">断开连接</button>
+  </view>
+</view>

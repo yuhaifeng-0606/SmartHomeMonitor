@@ -1,0 +1,54 @@
+# ── 构建产物 ──
+.qmake.stash
+Makefile
+Makefile.Debug
+Makefile.Release
+object_script.*
+*.o
+moc_*
+ui_*.h
+release/
+debug/
+build-qtc/
+*.pro.user
+*.pro.user.*
+*.exe
+*.dll
+*.lib
+*.db
+*.log
+
+# ── 运行时 / 第三方大库（本地放置，见 SmartHomeMonitor/docs/README.md）──
+ffmpeglib/
+third_party/
+bin/
+smarthome.db
+
+# ── 备份 / 数据 / 参考 / 工具链 ──
+.backup/
+.workbuddy/
+_esp8266_pkgs/
+_ref/
+SmartHomeData/
+backup/
+SmartHomeMonitor_video.MP4
+*.MP4
+*.mkv
+*.wav
+*.tar.bz2
+*.tar.gz
+*.deb
+*.so
+*.so.*
+
+# ── 大型文档（含答辩/汇报二进制，另行维护）──
+docs/*.docx
+docs/*.pptx
+docs/ppt_config.json
+miniprogram/project.private.config.json
+
+# ── 板端/排查工具的临时二进制 ──
+tools/nfs/
+tools/*.db
+tools/*.wav
+shots/*.wav

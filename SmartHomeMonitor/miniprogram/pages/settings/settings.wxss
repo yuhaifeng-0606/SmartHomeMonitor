@@ -1,0 +1,31 @@
+/* pages/settings/settings.wxss */
+.page { padding: 24rpx 32rpx 60rpx; }
+
+.form-card { padding: 32rpx; }
+.form-title { font-size: 34rpx; font-weight: 600; }
+.form-tip { font-size: 24rpx; color: var(--text-dim); margin: 12rpx 0 28rpx; line-height: 1.6; }
+
+.field { margin-bottom: 28rpx; }
+.label { font-size: 26rpx; color: var(--text-dim); margin-bottom: 10rpx; }
+.input {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--card-border);
+  border-radius: 14rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  color: var(--text);
+}
+
+.status-row { display: flex; align-items: center; margin: 8rpx 0 28rpx; }
+.status-text { font-size: 26rpx; color: var(--text-dim); }
+
+.connect-btn { margin-top: 12rpx; }
+.btn-disconnect {
+  background: transparent;
+  color: var(--text-dim);
+  border: 1px solid var(--card-border);
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  margin-top: 20rpx;
+}
+.btn-disconnect::after { border: none; }

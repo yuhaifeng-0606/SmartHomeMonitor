@@ -1,0 +1,27 @@
+<RCC>
+    <qresource prefix="/icons">
+        <file>images/dashboard.svg</file>
+        <file>images/monitor.svg</file>
+        <file>images/playback.svg</file>
+        <file>images/alarm.svg</file>
+        <file>images/env.svg</file>
+        <file>images/voice.svg</file>
+        <file>images/setting.svg</file>
+        <file>images/logout.svg</file>
+        <file>images/thermostat.svg</file>
+        <file>images/humidity.svg</file>
+        <file>images/smoke.svg</file>
+        <file>images/fire.svg</file>
+        <file>images/person.svg</file>
+        <file>images/distance.svg</file>
+        <file>images/play.svg</file>
+        <file>images/pause.svg</file>
+        <file>images/stop.svg</file>
+        <file>images/refresh.svg</file>
+        <file>images/grid1.svg</file>
+        <file>images/grid4.svg</file>
+        <file>images/save.svg</file>
+        <file>images/lock.svg</file>
+        <file>images/add_alert.svg</file>
+    </qresource>
+</RCC>

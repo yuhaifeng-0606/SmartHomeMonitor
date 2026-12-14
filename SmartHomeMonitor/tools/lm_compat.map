@@ -1,0 +1,7 @@
+GLIBC_2.29 {
+  global:
+    exp;
+    log;
+    log2;
+    pow;
+};

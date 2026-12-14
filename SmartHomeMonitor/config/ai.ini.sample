@@ -1,0 +1,9 @@
+# SmartHomeMonitor P3 语音引擎配置（SpeechEngine 读，放 exe 同目录 config/ 下）
+# 复制为 ai.ini 按需修改。缺省用 PATH 里的 python。
+#
+# [Python 解释器（启动 tools/speechd/speechd.py 用）]
+#   填绝对路径最稳；留空则用 PATH 里的 python
+python=
+#
+# [speechd.py 路径] 默认 exe 同目录 speechd/speechd.py
+# speechd=

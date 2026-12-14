@@ -1,0 +1,132 @@
+<!-- pages/index/index.wxml —— 控制台 -->
+<view class="page">
+
+  <!-- 顶部设备状态卡 -->
+  <view class="glass-card header-card">
+    <view class="header-row">
+      <view class="header-left">
+        <view class="dev-name">智能家居监控终端</view>
+        <view class="dev-sub">设备 ID：{{devId}}</view>
+      </view>
+      <view class="status-badge">
+        <view class="dot {{connected ? 'dot-online' : 'dot-offline'}}"></view>
+        <text>{{connected ? '在线' : '离线'}}</text>
+      </view>
+    </view>
+    <view wx:if="{{alarm}}" class="alarm-banner">⚠ 检测到报警，请及时处理</view>
+  </view>
+
+  <!-- 环境数据 -->
+  <view class="section-title">环境数据</view>
+  <view class="grid">
+    <view class="glass-card metric-card">
+      <view class="metric-top"><view class="ico ico-temp"></view></view>
+      <view class="metric-value">{{temp}}<text class="unit">℃</text></view>
+      <view class="metric-label">温度</view>
+    </view>
+    <view class="glass-card metric-card">
+      <view class="metric-top"><view class="ico ico-humi"></view></view>
+      <view class="metric-value">{{humi}}<text class="unit">%</text></view>
+      <view class="metric-label">湿度</view>
+    </view>
+    <view class="glass-card metric-card {{smoke ? 'metric-alert' : ''}}">
+      <view class="metric-top"><view class="ico ico-smoke"></view></view>
+      <view class="metric-value">{{smoke ? '异常' : '正常'}}</view>
+      <view class="metric-label">烟雾</view>
+    </view>
+    <view class="glass-card metric-card {{fire ? 'metric-alert' : ''}}">
+      <view class="metric-top"><view class="ico ico-fire"></view></view>
+      <view class="metric-value">{{fire ? '异常' : '正常'}}</view>
+      <view class="metric-label">火焰</view>
+    </view>
+    <view class="glass-card metric-card {{rain ? 'metric-alert' : ''}}">
+      <view class="metric-top"><view class="ico ico-rain"></view></view>
+      <view class="metric-value">{{rain ? '漏水' : '正常'}}</view>
+      <view class="metric-label">雨滴</view>
+    </view>
+    <view class="glass-card metric-card">
+      <view class="metric-top"><view class="ico ico-dist"></view></view>
+      <view class="metric-value">{{dist}}<text class="unit">cm</text></view>
+      <view class="metric-label">距离</view>
+    </view>
+  </view>
+
+  <!-- 安防布防 -->
+  <view class="section-title">安防</view>
+  <view class="glass-card arm-card">
+    <view class="arm-left">
+      <view class="arm-title">{{arm ? '已布防' : '已撤防'}}</view>
+      <view class="arm-desc">布防时段内触发移动/烟雾/火焰即报警</view>
+    </view>
+    <view class="switch {{arm ? 'switch-on' : ''}}" data-dev="arm" data-key="arm" bindtap="toggle">
+      <view class="switch-knob"></view>
+    </view>
+  </view>
+
+  <!-- 报警阈值（与板端同一份配置，任一端保存另一端都会跟着变） -->
+  <view class="glass-card thresh-card">
+    <view class="thresh-title">报警阈值</view>
+    <view class="thresh-row">
+      <text class="thresh-label">烟雾（V）</text>
+      <input class="thresh-input" type="digit" value="{{thS}}" data-k="thS"
+             bindinput="onThreshInput" bindfocus="onThreshFocus" bindblur="onThreshBlur" />
+    </view>
+    <view class="thresh-row">
+      <text class="thresh-label">火焰（V）</text>
+      <input class="thresh-input" type="digit" value="{{thF}}" data-k="thF"
+             bindinput="onThreshInput" bindfocus="onThreshFocus" bindblur="onThreshBlur" />
+    </view>
+    <view class="thresh-row">
+      <text class="thresh-label">雨滴（V）</text>
+      <input class="thresh-input" type="digit" value="{{thR}}" data-k="thR"
+             bindinput="onThreshInput" bindfocus="onThreshFocus" bindblur="onThreshBlur" />
+    </view>
+    <button class="btn-primary thresh-save" bindtap="saveThresholds">保存阈值</button>
+  </view>
+
+  <!-- 设备控制 -->
+  <view class="section-title">设备控制</view>
+  <view class="grid">
+    <view class="glass-card ctrl-card {{led ? 'ctrl-on' : ''}}" data-dev="led" data-key="led" bindtap="toggle">
+      <view class="ctrl-icon"><view class="ico ico-light"></view></view>
+      <view class="ctrl-name">灯光</view>
+      <view class="ctrl-state">{{led ? '开' : '关'}}</view>
+    </view>
+    <view class="glass-card ctrl-card {{fan ? 'ctrl-on' : ''}}" data-dev="fan" data-key="fan" bindtap="toggle">
+      <view class="ctrl-icon"><view class="ico ico-fan"></view></view>
+      <view class="ctrl-name">风扇</view>
+      <view class="ctrl-state">{{fan ? '开' : '关'}}</view>
+    </view>
+    <view class="glass-card ctrl-card {{buzzer ? 'ctrl-on' : ''}}" data-dev="buzzer" data-key="buzzer" bindtap="toggle">
+      <view class="ctrl-icon"><view class="ico ico-buzzer"></view></view>
+      <view class="ctrl-name">蜂鸣器</view>
+      <view class="ctrl-state">{{buzzer ? '开' : '关'}}</view>
+    </view>
+    <view class="glass-card ctrl-card {{servo ? 'ctrl-on' : ''}}" data-dev="servo" data-key="servo" bindtap="toggle">
+      <view class="ctrl-icon"><view class="ico ico-servo"></view></view>
+      <view class="ctrl-name">舵机</view>
+      <view class="ctrl-state">{{servo ? '已转 90°' : '归位 0°'}}</view>
+    </view>
+  </view>
+
+  <!-- 报警记录 -->
+  <view class="section-title">
+    <text>报警记录</text>
+    <text class="title-action" bindtap="loadAlarms">刷新</text>
+  </view>
+  <view class="glass-card alarm-list">
+    <view class="alarm-item" wx:for="{{alarms}}" wx:key="id">
+      <view class="alarm-main">
+        <view class="alarm-row">
+          <text class="alarm-type">{{item.type}}</text>
+          <text class="alarm-time">{{item.time}}</text>
+        </view>
+        <view class="alarm-detail">{{item.detail}}</view>
+      </view>
+      <view class="alarm-del" data-id="{{item.id}}" catchtap="delAlarm">删除</view>
+    </view>
+    <view class="alarm-empty" wx:if="{{!alarms.length}}">暂无报警记录，点右上「刷新」拉取</view>
+  </view>
+
+  <view class="tip" bindtap="goSettings">连接失败？去「设置」检查 EMQX Cloud 参数 →</view>
+</view>

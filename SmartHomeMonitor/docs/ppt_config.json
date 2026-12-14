@@ -1,0 +1,168 @@
+{
+  "meta": {
+    "title": "智能家居监控终端的设计与实现",
+    "category": "汇报总结",
+    "author": "余海烽",
+    "page_count": 14
+  },
+  "style": {
+    "color_primary": "#2C3E50",
+    "color_secondary": "#34495E",
+    "color_accent": "#4A90D9",
+    "color_background": "#FFFFFF",
+    "color_text": "#2C3E50",
+    "font_title": "微软雅黑",
+    "font_body": "微软雅黑",
+    "font_title_size": 32,
+    "font_section_size": 28,
+    "font_body_size": 18,
+    "font_caption_size": 14,
+    "bullet_style": "•",
+    "wordart": false,
+    "animation": false
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "title": "智能家居监控终端的设计与实现",
+      "subtitle": "基于野火 i.MX6ULL + Qt5 的多端智能监控系统",
+      "date": "2026 年 12 月",
+      "author": "汇报人：余海烽"
+    },
+    {
+      "type": "toc",
+      "items": [
+        "01 项目背景与定位",
+        "02 系统架构与三端协同",
+        "03 功能模块实现",
+        "04 核心技术难点攻克",
+        "05 总结与展望"
+      ]
+    },
+    {
+      "type": "section",
+      "section_number": 1,
+      "title": "项目背景与定位"
+    },
+    {
+      "type": "content",
+      "section_number": 1,
+      "title": "项目概述",
+      "content": [
+        {"text": "项目：基于野火 i.MX6ULL 与 Qt 的智能家居监控终端的设计与实现", "level": 0, "bold": true},
+        {"text": "嵌入式 Linux 开发板 + Qt5 图形界面 + FFmpeg + SQLite，软硬结合", "level": 1, "bold": false},
+        {"text": "四大核心能力", "level": 0, "bold": true},
+        {"text": "多路视频监控 —— 4 通道框架 + 单路互斥，录像直写电脑共享目录", "level": 1, "bold": false},
+        {"text": "传感器全量接入 —— 25 项硬件，温湿/烟雾/火焰/人体/雨滴/超声波/红外/舵机/继电器", "level": 1, "bold": false},
+        {"text": "AI 语音管家 —— 按住说话，板端录音、PC 端推理、TTS 板端播报", "level": 1, "bold": false},
+        {"text": "微信小程序远程 —— ESP-01S + MQTT，13 项实时数据 + 设备控制 + 阈值同步", "level": 1, "bold": false}
+      ]
+    },
+    {
+      "type": "section",
+      "section_number": 2,
+      "title": "系统架构与三端协同"
+    },
+    {
+      "type": "content",
+      "section_number": 2,
+      "title": "分层架构 + 三端拓扑",
+      "content": [
+        {"text": "分层架构（MVC + 门面模式）", "level": 0, "bold": true},
+        {"text": "view 界面层 → controller 控制层 → model 数据层 + core 支撑层 + video 视频层 + net 网络层", "level": 1, "bold": false},
+        {"text": "三端协同", "level": 0, "bold": true},
+        {"text": "板端（采集/控制/报警/OLED/数码管/录音播放）", "level": 1, "bold": false},
+        {"text": "PC 端（视频回放/语音推理/数据库/录像存储/大屏操作）", "level": 1, "bold": false},
+        {"text": "小程序（远程查看 13 项数据/控制设备/阈值设置）", "level": 1, "bold": false},
+        {"text": "关键门面", "level": 0, "bold": true},
+        {"text": "DataSource 门面：SensorBus 初始化成败自动判本机/远程，两端 UI 同一份代码", "level": 1, "bold": false},
+        {"text": "StoragePath 门面：录像三级落点（NAS → U 盘 → 本机）", "level": 1, "bold": false}
+      ]
+    },
+    {
+      "type": "section",
+      "section_number": 3,
+      "title": "功能模块实现"
+    },
+    {
+      "type": "content",
+      "section_number": 3,
+      "title": "五大功能模块",
+      "content": [
+        {"text": "① 多路视频监控", "level": 0, "bold": true},
+        {"text": "H.264 软件编码 + 分片存储 + mp4 转封装回放；单路互斥（i.MX6ULL 内存限制）", "level": 1, "bold": false},
+        {"text": "② 传感器全量接入", "level": 0, "bold": true},
+        {"text": "寄存器级 GPIO（mmap）+ 软件 I2C/ADS1115/DHT11/HC-SR04/红外 NEC/OLED/数码管", "level": 1, "bold": false},
+        {"text": "③ 报警联动", "level": 0, "bold": true},
+        {"text": "阈值可配 + 布防开关 + 边沿触发 → t_alarm 落库 + 蜂鸣器短鸣 + 可选继电器", "level": 1, "bold": false},
+        {"text": "④ AI 语音管家", "level": 0, "bold": true},
+        {"text": "sherpa-onnx ASR/TTS + 智谱 GLM ReAct（三级降级）+ 工具控制/查询", "level": 1, "bold": false},
+        {"text": "⑤ 微信小程序远程", "level": 0, "bold": true},
+        {"text": "ESP-01S MQTT 桥 + EMQX Cloud；13 项数据 + 五态连接 + 阈值双向同步", "level": 1, "bold": false}
+      ]
+    },
+    {
+      "type": "content",
+      "section_number": 3,
+      "title": "传感器与数据库",
+      "content": [
+        {"text": "传感器接入清单（13 项实时数据）", "level": 0, "bold": true},
+        {"text": "温度 / 湿度 / 光照 / 烟雾 / 火焰 / 人体红外 / 距离 / LED / 风扇 / 蜂鸣器 / 继电器×3 / 舵机", "level": 1, "bold": false},
+        {"text": "SQLite 数据库（12 张表）", "level": 0, "bold": true},
+        {"text": "t_user 用户 / t_role 角色 / t_monitor_channel 通道 / t_alarm 报警 / t_record 录像", "level": 1, "bold": false},
+        {"text": "t_setting 配置 / t_linkage_rule 联动 / t_face 人脸 / t_sensor_data 传感 / t_ai_memory 记忆", "level": 1, "bold": false},
+        {"text": "账号体系", "level": 0, "bold": true},
+        {"text": "登录 + 人脸登录 + 注册（操作员权限），两端账号经 USER 协议自动同步", "level": 1, "bold": false}
+      ]
+    },
+    {
+      "type": "section",
+      "section_number": 4,
+      "title": "核心技术难点攻克"
+    },
+    {
+      "type": "content",
+      "section_number": 4,
+      "title": "四大核心难题",
+      "content": [
+        {"text": "难题 1：TTS 无声 —— 8KB 读行上限吞掉 118KB 的 TTS 命令", "level": 0, "bold": true},
+        {"text": "现象：语音识别有回复但板端从不发声；根因：SyncServer 读行缓冲卡 8192 字节，TTS 一帧 base64 就 118KB，反复被清空", "level": 1, "bold": false},
+        {"text": "解决：上限放宽到 512KB；实测 {\"ev\":\"tts\",\"ok\":1} 出声", "level": 1, "bold": false},
+        {"text": "难题 2：光敏方向判反", "level": 0, "bold": true},
+        {"text": "实测强光 0.066V、正常光 0.711V —— 光越强电压越低（分压点在光敏与地之间），与常见接线相反", "level": 1, "bold": false},
+        {"text": "解决：判定改为 lightV < 0.5V = 明亮", "level": 1, "bold": false},
+        {"text": "难题 3：linuxfb 下独立窗口段错误", "level": 0, "bold": true},
+        {"text": "QDialog/QMessageBox 在板端必崩；所有弹窗改成页面内子控件（遮罩 + 卡片），切显示不建顶层窗口", "level": 1, "bold": false},
+        {"text": "难题 4：两个摄像头同序列号互相抢占", "level": 0, "bold": true},
+        {"text": "udev 按 serial 绑定失效（同批次序列号相同）；改按 USB 物理端口 KERNELS 绑定，cam0/cam1 稳定", "level": 1, "bold": false}
+      ]
+    },
+    {
+      "type": "section",
+      "section_number": 5,
+      "title": "总结与展望"
+    },
+    {
+      "type": "content",
+      "section_number": 5,
+      "title": "局限性与创新点",
+      "content": [
+        {"text": "局限性", "level": 0, "bold": true},
+        {"text": "视频单路互斥（CMA 内存限制，不能两路同时采集）", "level": 1, "bold": false},
+        {"text": "RTSP 网络摄像头本期未做（FrameSource 分支保留）", "level": 1, "bold": false},
+        {"text": "语音识别依赖 PC 端推理（板端 528MHz 跑不动离线 ASR）", "level": 1, "bold": false},
+        {"text": "ESP-01S 依赖手机热点常开", "level": 1, "bold": false},
+        {"text": "创新点", "level": 0, "bold": true},
+        {"text": "边缘采集 + PC 端推理的语音架构（兼顾板端算力与智能体验）", "level": 1, "bold": false},
+        {"text": "寄存器级 GPIO 驱动（mmap 直操作，满足 DHT11 微秒级时序，sysfs 跑不通）", "level": 1, "bold": false},
+        {"text": "三端数据闭环（板端/PC/小程序同一份配置、阈值双向同步）", "level": 1, "bold": false}
+      ]
+    },
+    {
+      "type": "ending",
+      "title": "感谢聆听",
+      "subtitle": "好代码不是一次写对的，而是反复打磨出来的",
+      "contact": "智能家居监控终端 · 余海烽"
+    }
+  ]
+}

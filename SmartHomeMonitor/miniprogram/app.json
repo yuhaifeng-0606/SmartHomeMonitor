@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/env/env",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#0f1420",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "智能家居监控",
+    "backgroundColor": "#0f1420",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#8a93a6",
+    "selectedColor": "#3b82f6",
+    "backgroundColor": "#111827",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "控制台"
+      },
+      {
+        "pagePath": "pages/env/env",
+        "text": "环境检测"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "text": "设置"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

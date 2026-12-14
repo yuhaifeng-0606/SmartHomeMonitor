@@ -1,0 +1,41 @@
+/dts-v1/;
+/plugin/;
+
+/*
+ * 智能家居监控终端 —— 引脚复用补丁
+ *
+ * 作用：把 CSI_DATA02 / CSI_DATA03 / CSI_DATA04 从默认功能复用为 GPIO
+ *       对应 Linux gpio 编号 119 / 120 / 121（GPIO4_IO23 / IO24 / IO25）
+ *
+ * 用途分配：
+ *   gpio119  CN3 pin16   DHT11 单总线
+ *   gpio120  CN3 pin36   人体红外 HC-SR501 OUT
+ *   gpio121  CN3 pin35   继电器第 3 路 T1（最右）
+ *
+ * 编译：  dtc -@ -I dts -O dtb -o smarthome-pins.dtbo smarthome-pins.dts
+ * 部署：  cp smarthome-pins.dtbo /usr/lib/linux-image-4.19.35-imx6/overlays/
+ *         echo "dtoverlay=/usr/lib/linux-image-4.19.35-imx6/overlays/smarthome-pins.dtbo" >> /boot/uEnv.txt
+ *         重启生效
+ *
+ * fsl,pins 每行 6 个值：mux_reg  conf_reg  input_reg  mux_mode  input_val  pad_conf
+ *   mux_mode=5   → ALT5 = GPIO
+ *   pad_conf=0x10B0 → 100k 上拉 / 中等速度 / 40 Ohm 驱动
+ *
+ * 备注：本工程实际采用 systemd + devmem 的方案（/usr/local/bin/smarthome-pins.sh），
+ *       因为板子 uEnv.txt 已加载多个官方 overlay，追加 overlay 有冲突风险。
+ *       本 dts 作为标准做法存档，需要时可切换。
+ */
+
+&iomuxc {
+    /* 属性必须在子节点之前 */
+    pinctrl-names = "default";
+    pinctrl-0 = <&pinctrl_smarthome>;
+
+    pinctrl_smarthome: smarthomegrp {
+        fsl,pins = <
+            0x01BC 0x0444 0x0000 0x5 0x0 0x10B0   /* CSI_DATA02 -> gpio119  DHT11     CN3 pin16 */
+            0x01C0 0x0448 0x0000 0x5 0x0 0x10B0   /* CSI_DATA03 -> gpio120  人体红外   CN3 pin36 */
+            0x01C4 0x044C 0x0000 0x5 0x0 0x10B0   /* CSI_DATA04 -> gpio121  继电器3路  CN3 pin35 */
+        >;
+    };
+};

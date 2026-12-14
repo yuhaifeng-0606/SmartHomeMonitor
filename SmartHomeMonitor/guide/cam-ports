@@ -1,0 +1,37 @@
+#!/bin/sh
+# cam-ports —— 摄像头端口对照表（换摄像头后跑一下，看端口有没有变）
+#
+# 用法：cam-ports
+#
+# 输出每一路摄像头的：设备节点 / 名称 / USB 端口 / 序列号 / 当前绑定的 camN
+#
+# 换摄像头的判断规则：
+#   ① 换摄像头但插**同一个 USB 口** → 端口不变 → 什么都不用改，重启服务即可
+#   ② 换摄像头且换了 USB 口     → 端口号变了 → 改 /etc/udev/rules.d/99-camera.rules
+#                                 里对应那行的 KERNELS=="旧端口" 换成新端口
+#   ③ 再加一个摄像头            → 新端口追加一行 SYMLINK+="cam2"，并确认
+#                                 t_monitor_channel 有对应通道
+
+echo "节点       名称                 端口         序列号                  当前链接"
+echo "------------------------------------------------------------------------------"
+for v in /sys/class/video4linux/video*; do
+    [ -e "$v" ] || continue
+    idx=$(cat "$v/index" 2>/dev/null)
+    [ "$idx" = "0" ] || continue          # 只看采集节点，跳过 index1 元数据节点
+    node="/dev/$(basename "$v")"
+    name=$(cat "$v/name" 2>/dev/null)
+    info=$(udevadm info -a -n "$node" 2>/dev/null)
+    port=$(echo "$info" | grep -oE 'KERNELS=="1-[0-9.]+"' | head -1 | cut -d'"' -f2)
+    serial=$(echo "$info" | grep -m1 'ATTRS{serial}' | cut -d'"' -f2)
+    link="(未绑定)"
+    for c in /dev/cam*; do
+        [ -e "$c" ] || continue
+        if [ "$(readlink -f "$c")" = "$node" ]; then
+            link=$(basename "$c")
+        fi
+    done
+    printf "%-10s %-20s %-13s %-22s %s\n" "$node" "$name" "$port" "$serial" "$link"
+done
+echo
+echo "换摄像头：同口插 = 不用改；换口 = 按上面端口号改 99-camera.rules 的 KERNELS"
+echo "改完执行：udevadm control --reload-rules && udevadm trigger --subsystem-match=video4linux"

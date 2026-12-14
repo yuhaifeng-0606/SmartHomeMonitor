@@ -1,0 +1,17 @@
+# 摄像头设备名绑定（2026-12-10 修正）
+#
+# 两个 Web Camera 的 serial 完全相同（都是 20250708V1.000，同批次），
+# 按 serial 匹配会让两个摄像头抢同一个 cam0 —— 后插入的（新摄像头）
+# 覆盖先插入的，表现为"原来的摄像头被顶掉"。
+#
+# 改按 USB 物理端口（KERNELS）绑定，端口唯一且插同一口就固定：
+#   端口 1-1.2 = 原来的摄像头  → cam0
+#   端口 1-1.1 = 新加的摄像头  → cam1
+#
+# 以后再加摄像头：插到新端口后执行
+#   udevadm info -a -n /dev/videoX | grep KERNELS
+#   找到最后一段（形如 1-1.3），照下面格式追加一行换成 cam2/cam3
+#   最后 udevadm control --reload-rules && udevadm trigger --subsystem-match=video4linux
+
+SUBSYSTEM=="video4linux", KERNELS=="1-1.2", ATTR{index}=="0", SYMLINK+="cam0"
+SUBSYSTEM=="video4linux", KERNELS=="1-1.1", ATTR{index}=="0", SYMLINK+="cam1"

@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+ <class>SettingView</class>
+ <widget class="QWidget" name="SettingView">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1080</width><height>740</height></rect>
+  </property>
+  <layout class="QVBoxLayout" name="rootLayout">
+   <property name="leftMargin"><number>24</number></property>
+   <property name="topMargin"><number>20</number></property>
+   <property name="rightMargin"><number>24</number></property>
+   <property name="bottomMargin"><number>20</number></property>
+   <property name="spacing"><number>16</number></property>
+   <item>
+    <widget class="QLabel" name="toolbarLabel">
+     <property name="text"><string>系统设置 — 监控通道配置</string></property>
+     <property name="styleSheet"><string>font-size:16px; font-weight:bold; color:#ffffff;</string></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="hintLabel">
+     <property name="text"><string>提示：设备填 /dev/video0 等路径；录像目录建议 /mnt/nas 或 U 盘，不写 eMMC。</string></property>
+     <property name="styleSheet"><string>color:#6b7690; font-size:11px;</string></property>
+     <property name="wordWrap"><bool>true</bool></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="ch1Group">
+     <property name="title"><string>通道 1</string></property>
+     <layout class="QVBoxLayout" name="ch1Layout"><item><layout class="QHBoxLayout" name="ch1Row1"><item><widget class="QLabel" name="ch1TypeLabel"><property name="text"><string>类型</string></property></widget></item>
+      <item>
+       <widget class="QComboBox" name="ch1Type">
+        <item><property name="text"><string>本地摄像头</string></property></item>
+        <item><property name="text"><string>RTSP 网络流</string></property></item>
+       </widget>
+      </item>
+      <item><widget class="QLabel" name="ch1CamLabel"><property name="text"><string>地址</string></property></widget></item>
+      <item><widget class="QLineEdit" name="ch1Cam"><property name="placeholderText"><string>/dev/cam0</string></property></widget></item>
+      </layout></item><item><layout class="QHBoxLayout" name="ch1Row2"><item><widget class="QLabel" name="ch1DirLabel"><property name="text"><string>目录</string></property></widget></item>
+      <item><widget class="QLineEdit" name="ch1Dir"><property name="placeholderText"><string>/mnt/nas</string></property></widget></item>
+      <item><widget class="QLabel" name="ch1IntLabel"><property name="text"><string>分片</string></property></widget></item>
+      <item><widget class="QSpinBox" name="ch1Interval"><property name="minimum"><number>1</number></property><property name="maximum"><number>60</number></property><property name="value"><number>1</number></property></widget></item>
+     </layout></item></layout></widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="ch2Group">
+     <property name="title"><string>通道 2</string></property>
+     <layout class="QVBoxLayout" name="ch2Layout"><item><layout class="QHBoxLayout" name="ch2Row1"><item><widget class="QLabel" name="ch2TypeLabel"><property name="text"><string>类型</string></property></widget></item>
+      <item>
+       <widget class="QComboBox" name="ch2Type">
+        <item><property name="text"><string>本地摄像头</string></property></item>
+        <item><property name="text"><string>RTSP 网络流</string></property></item>
+       </widget>
+      </item>
+      <item><widget class="QLabel" name="ch2CamLabel"><property name="text"><string>地址</string></property></widget></item>
+      <item><widget class="QLineEdit" name="ch2Cam"><property name="placeholderText"><string>/dev/cam1</string></property></widget></item>
+      </layout></item><item><layout class="QHBoxLayout" name="ch2Row2"><item><widget class="QLabel" name="ch2DirLabel"><property name="text"><string>目录</string></property></widget></item>
+      <item><widget class="QLineEdit" name="ch2Dir"><property name="placeholderText"><string>/mnt/nas</string></property></widget></item>
+      <item><widget class="QLabel" name="ch2IntLabel"><property name="text"><string>分片</string></property></widget></item>
+      <item><widget class="QSpinBox" name="ch2Interval"><property name="minimum"><number>1</number></property><property name="maximum"><number>60</number></property><property name="value"><number>1</number></property></widget></item>
+     </layout></item></layout></widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="ch3Group">
+     <property name="title"><string>通道 3</string></property>
+     <layout class="QVBoxLayout" name="ch3Layout"><item><layout class="QHBoxLayout" name="ch3Row1"><item><widget class="QLabel" name="ch3TypeLabel"><property name="text"><string>类型</string></property></widget></item>
+      <item>
+       <widget class="QComboBox" name="ch3Type">
+        <item><property name="text"><string>本地摄像头</string></property></item>
+        <item><property name="text"><string>RTSP 网络流</string></property></item>
+       </widget>
+      </item>
+      <item><widget class="QLabel" name="ch3CamLabel"><property name="text"><string>地址</string></property></widget></item>
+      <item><widget class="QLineEdit" name="ch3Cam"><property name="placeholderText"><string>/dev/cam2</string></property></widget></item>
+      </layout></item><item><layout class="QHBoxLayout" name="ch3Row2"><item><widget class="QLabel" name="ch3DirLabel"><property name="text"><string>目录</string></property></widget></item>
+      <item><widget class="QLineEdit" name="ch3Dir"><property name="placeholderText"><string>/mnt/nas</string></property></widget></item>
+      <item><widget class="QLabel" name="ch3IntLabel"><property name="text"><string>分片</string></property></widget></item>
+      <item><widget class="QSpinBox" name="ch3Interval"><property name="minimum"><number>1</number></property><property name="maximum"><number>60</number></property><property name="value"><number>1</number></property></widget></item>
+     </layout></item></layout></widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="ch4Group">
+     <property name="title"><string>通道 4</string></property>
+     <layout class="QVBoxLayout" name="ch4Layout"><item><layout class="QHBoxLayout" name="ch4Row1"><item><widget class="QLabel" name="ch4TypeLabel"><property name="text"><string>类型</string></property></widget></item>
+      <item>
+       <widget class="QComboBox" name="ch4Type">
+        <item><property name="text"><string>本地摄像头</string></property></item>
+        <item><property name="text"><string>RTSP 网络流</string></property></item>
+       </widget>
+      </item>
+      <item><widget class="QLabel" name="ch4CamLabel"><property name="text"><string>地址</string></property></widget></item>
+      <item><widget class="QLineEdit" name="ch4Cam"><property name="placeholderText"><string>/dev/cam3</string></property></widget></item>
+      </layout></item><item><layout class="QHBoxLayout" name="ch4Row2"><item><widget class="QLabel" name="ch4DirLabel"><property name="text"><string>目录</string></property></widget></item>
+      <item><widget class="QLineEdit" name="ch4Dir"><property name="placeholderText"><string>/mnt/nas</string></property></widget></item>
+      <item><widget class="QLabel" name="ch4IntLabel"><property name="text"><string>分片</string></property></widget></item>
+      <item><widget class="QSpinBox" name="ch4Interval"><property name="minimum"><number>1</number></property><property name="maximum"><number>60</number></property><property name="value"><number>1</number></property></widget></item>
+     </layout></item></layout></widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="alarmGroup">
+     <property name="title"><string>报警阈值</string></property>
+     <layout class="QGridLayout" name="alarmLayout">
+      <item row="0" column="0" colspan="2">
+       <widget class="QCheckBox" name="armSwitch">
+        <property name="text"><string>布防（启用报警联动）</string></property>
+       </widget>
+      </item>
+      <item row="1" column="0"><widget class="QLabel" name="smokeLabel"><property name="text"><string>烟雾阈值 (V)</string></property></widget></item>
+      <item row="1" column="1"><widget class="QDoubleSpinBox" name="smokeV"><property name="decimals"><number>2</number></property><property name="minimum"><double>0.00</double></property><property name="maximum"><double>5.00</double></property><property name="singleStep"><double>0.05</double></property><property name="value"><double>1.80</double></property></widget></item>
+      <item row="2" column="0"><widget class="QLabel" name="flameLabel"><property name="text"><string>火焰阈值 (V)</string></property></widget></item>
+      <item row="2" column="1"><widget class="QDoubleSpinBox" name="flameV"><property name="decimals"><number>2</number></property><property name="minimum"><double>0.00</double></property><property name="maximum"><double>5.00</double></property><property name="singleStep"><double>0.05</double></property><property name="value"><double>1.50</double></property></widget></item>
+      <item row="3" column="0"><widget class="QLabel" name="rainLabel"><property name="text"><string>雨滴阈值 (V)</string></property></widget></item>
+      <item row="3" column="1"><widget class="QDoubleSpinBox" name="rainV"><property name="decimals"><number>2</number></property><property name="minimum"><double>0.00</double></property><property name="maximum"><double>5.00</double></property><property name="singleStep"><double>0.05</double></property><property name="value"><double>1.50</double></property></widget></item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="actionLayout">
+     <item>
+      <widget class="QPushButton" name="btnSave">
+       <property name="text"><string>保存全部通道配置</string></property>
+       <property name="objectName"><string>primaryBtn</string></property>
+       <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="actionSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer>
+     </item>
+     <item>
+      <widget class="QLabel" name="saveStatusLabel"><property name="text"><string /></property><property name="styleSheet"><string>color:#6b7690;</string></property></widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources />
+ <connections />
+</ui>
